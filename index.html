@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblio Red | Plataforma de Biblioteca Universitaria</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- HEADER SUPERIOR (Desktop: barra horizontal | Mobile: menú hamburguesa) -->
+  <header class="top-header">
+    <div class="header-container">
+      <a href="#inicio" class="brand" onclick="selectSection('sec1'); return false;" aria-label="Inicio Biblio Red">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Biblio <strong>Red</strong></span>
+      </a>
+
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mainNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="top-nav" id="mainNav" aria-label="Navegación principal">
+        <button class="nav-link active" data-section="sec1">Búsqueda y Préstamos</button>
+        <button class="nav-link" data-section="sec2">Sedes y Mientras Viajas</button>
+        <button class="nav-link" data-section="sec3">Contenido e Imagen</button>
+        <button class="nav-link" data-section="sec4">Mi Perfil y Comunidad</button>
+      </nav>
+
+      <div class="user-pill" title="Sesión activa: Juan (Estudiante Universitario)">
+        <span class="user-avatar">J</span>
+        <span class="user-name">Juan</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL: Menú Vertical + Área de Trabajo (Menú Horizontal + Descripción) -->
+  <div class="app-shell">
+    <!-- MENÚ VERTICAL LATERAL (Sincronizado con el menú superior + panel contextual) -->
+    <aside class="vertical-sidebar" aria-label="Menú vertical de secciones">
+      <div class="sidebar-group">
+        <p class="sidebar-label">Explorar Biblioteca</p>
+        <button class="v-nav-btn active" data-section="sec1">
+          <span class="v-icon">01</span>
+          <span>Búsqueda y Préstamos</span>
+        </button>
+        <button class="v-nav-btn" data-section="sec2">
+          <span class="v-icon">02</span>
+          <span>Sedes y Mientras Viajas</span>
+        </button>
+        <button class="v-nav-btn" data-section="sec3">
+          <span class="v-icon">03</span>
+          <span>Contenido e Imagen</span>
+        </button>
+        <button class="v-nav-btn" data-section="sec4">
+          <span class="v-icon">04</span>
+          <span>Mi Perfil y Comunidad</span>
+        </button>
+      </div>
+
+      <!-- CUADRO CONTEXTUAL IZQUIERDO (Muestra la opción elegida en el menú horizontal + Horarios y Compartir) -->
+      <div class="context-box" id="contextBox">
+        <div class="context-header">
+          <span class="context-badge">Opción activa</span>
+          <h3 id="contextTitle">Búsqueda por palabras clave</h3>
+          <p id="contextDesc">Encuentra libros por título, autor o tema y revisa recomendaciones según tu historial.</p>
+        </div>
+
+        <div class="context-actions">
+          <div class="context-card">
+            <h4>Horarios disponibles</h4>
+            <ul class="mini-hours">
+              <li><span>Lun - Vie:</span> <strong>08:00 - 21:00</strong></li>
+              <li><span>Sábados:</span> <strong>09:00 - 17:00</strong></li>
+              <li><span>Digital 24/7:</span> <strong>Activo</strong></li>
+            </ul>
+          </div>
+
+          <div class="context-card">
+            <h4>Compartir contenido</h4>
+            <p class="mini-text">Envía esta sección o tus libros favoritos a tus compañeros de estudio.</p>
+            <button class="btn-secondary full-width" onclick="shareCurrentView()">Compartir enlace</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL DERECHA -->
+    <main class="main-workspace" id="inicio">
+      <!-- ==================== SECCIÓN 1: BÚSQUEDA Y PRÉSTAMOS ==================== -->
+      <section class="page-section active" id="sec1" aria-labelledby="sec1-heading">
+        <div class="section-topbar">
+          <div>
+            <h1 id="sec1-heading">Búsqueda y Préstamos</h1>
+            <p class="section-subtitle">Encuentra material académico de forma rápida y controla tus préstamos activos.</p>
+          </div>
+          <!-- Menú Horizontal de la Sección 1 -->
+          <div class="horizontal-tabs" role="tablist">
+            <button class="h-tab active" data-parent="sec1" data-tab="sec1-busqueda" data-title="Búsqueda por palabras clave" data-desc="Busca en el catálogo completo y descubre sugerencias basadas en tus búsquedas recientes.">
+              Búsqueda por palabras clave
+            </button>
+            <button class="h-tab" data-parent="sec1" data-tab="sec1-prestamos" data-title="Préstamos hechos" data-desc="Revisa tus libros prestados, fechas de devolución y renueva en un clic.">
+              Préstamos hechos
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-vista 1.1: Búsqueda por palabras clave -->
+        <div class="tab-panel active" id="sec1-busqueda">
+          <div class="grid-two-col">
+            <!-- Columna izquierda: Buscador y búsquedas recientes -->
+            <div class="card">
+              <h2>Buscador del catálogo</h2>
+              <form class="search-form" id="keywordSearchForm">
+                <input type="text" id="keywordInput" placeholder="Ej. Interacción Humano-Computador, Vargas Llosa, Algoritmos..." aria-label="Buscar libros por palabra clave">
+                <button type="submit" class="btn-primary">Buscar</button>
+              </form>
+
+              <div class="recent-block">
+                <h3>Búsquedas recientes</h3>
+                <div class="chip-list" id="recentSearches">
+                  <button type="button" class="chip" onclick="applySearch('HCI y Usabilidad')">HCI y Usabilidad</button>
+                  <button type="button" class="chip" onclick="applySearch('Mario Vargas Llosa')">Mario Vargas Llosa</button>
+                  <button type="button" class="chip" onclick="applySearch('Arquitectura de Información')">Arquitectura de Información</button>
+                  <button type="button" class="chip" onclick="applySearch('Estadística Aplicada')">Estadística Aplicada</button>
+                </div>
+              </div>
+
+              <div class="search-results-area">
+                <h3 id="resultsHeading">Resultados destacados</h3>
+                <div id="searchResultsList" class="results-list"></div>
+              </div>
+            </div>
+
+            <!-- Columna derecha: Libros que leyó y Lo que podría interesarle -->
+            <div class="stack-col">
+              <div class="card">
+                <h2>Libros que leíste</h2>
+                <div class="compact-book-list">
+                  <article class="compact-book">
+                    <div class="mini-cover cover-navy">UX</div>
+                    <div class="compact-info">
+                      <h4>No me hagas pensar</h4>
+                      <p>Steve Krug · Completado hace 2 semanas</p>
+                    </div>
+                    <button class="btn-ghost" onclick="showToast('Enlace de «No me hagas pensar» copiado para compartir.')">Compartir</button>
+                  </article>
+                  <article class="compact-book">
+                    <div class="mini-cover cover-red">LIT</div>
+                    <div class="compact-info">
+                      <h4>La ciudad y los perros</h4>
+                      <p>Mario Vargas Llosa · Completado el mes pasado</p>
+                    </div>
+                    <button class="btn-ghost" onclick="showToast('Enlace de «La ciudad y los perros» copiado para compartir.')">Compartir</button>
+                  </article>
+                </div>
+              </div>
+
+              <div class="card highlight-card">
+                <span class="tag-pill">Según tus búsquedas</span>
+                <h2>Podría interesarte</h2>
+                <div class="compact-book-list" id="recommendedBooks">
+                  <article class="compact-book">
+                    <div class="mini-cover cover-teal">HCI</div>
+                    <div class="compact-info">
+                      <h4>El diseño de los objetos cotidianos</h4>
+                      <p>Don Norman · Disponible en Surco y San Isidro</p>
+                    </div>
+                    <button class="btn-secondary" onclick="showToast('Libro guardado en tu lista de interés.')">Guardar</button>
+                  </article>
+                  <article class="compact-book">
+                    <div class="mini-cover cover-amber">IA</div>
+                    <div class="compact-info">
+                      <h4>Arquitectura de Información para la Web</h4>
+                      <p>Rosenfeld & Morville · Disponible digital</p>
+                    </div>
+                    <button class="btn-secondary" onclick="showToast('Libro guardado en tu lista de interés.')">Guardar</button>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-vista 1.2: Préstamos hechos -->
+        <div class="tab-panel" id="sec1-prestamos">
+          <div class="card">
+            <div class="card-head-row">
+              <div>
+                <h2>Historial de préstamos hechos</h2>
+                <p class="muted">Consulta tus préstamos activos y pasados en todas las sedes.</p>
+              </div>
+              <span class="status-badge status-open">2 préstamos activos</span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Libro</th>
+                    <th>Sede</th>
+                    <th>Fecha préstamo</th>
+                    <th>Devolución</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Diseño Centrado en el Usuario</strong><br><small>Yusef Hassan</small></td>
+                    <td>San Isidro</td>
+                    <td>02/12/2026</td>
+                    <td id="due-1">16/12/2026</td>
+                    <td><span class="status-badge status-open">Activo</span></td>
+                    <td><button class="btn-secondary" onclick="renewLoan('due-1', this)">Renovar +7 días</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Fundamentos de Bases de Datos</strong><br><small>Silberschatz</small></td>
+                    <td>Surco</td>
+                    <td>05/12/2026</td>
+                    <td id="due-2">19/12/2026</td>
+                    <td><span class="status-badge status-open">Activo</span></td>
+                    <td><button class="btn-secondary" onclick="renewLoan('due-2', this)">Renovar +7 días</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>No me hagas pensar</strong><br><small>Steve Krug</small></td>
+                    <td>San Miguel</td>
+                    <td>10/11/2026</td>
+                    <td>24/11/2026</td>
+                    <td><span class="status-badge status-neutral">Devuelto</span></td>
+                    <td><button class="btn-ghost" onclick="showToast('Se volvió a solicitar préstamo en San Miguel.')">Pedir de nuevo</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 2: SEDES Y MIENTRAS VIAJAS ==================== -->
+      <section class="page-section" id="sec2" aria-labelledby="sec2-heading">
+        <div class="section-topbar">
+          <div>
+            <h1 id="sec2-heading">Sedes y Mientras Viajas</h1>
+            <p class="section-subtitle">Verifica disponibilidad de nuestras 4 sedes o lee libros digitales desde cualquier lugar.</p>
+          </div>
+          <!-- Menú Horizontal de la Sección 2 -->
+          <div class="horizontal-tabs" role="tablist">
+            <button class="h-tab active" data-parent="sec2" data-tab="sec2-sedes" data-title="Sedes disponibles" data-desc="Selecciona entre Villa, Surco, San Isidro y San Miguel para ver su estado y calendario de reservas.">
+              Sedes
+            </button>
+            <button class="h-tab" data-parent="sec2" data-tab="sec2-viajas" data-title="Mientras viajas" data-desc="Alterna entre nuevas lecturas recomendadas y tu biblioteca personal portátil.">
+              Mientras viajas
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-vista 2.1: Sedes (Villa, Surco, San Isidro, San Miguel + Estado + Calendario) -->
+        <div class="tab-panel active" id="sec2-sedes">
+          <div class="grid-sedes">
+            <div class="card">
+              <h2>Nuestras 4 sedes</h2>
+              <p class="muted">Elige una sede para ver su estado actual y disponibilidad en el calendario.</p>
+              <div class="sede-selector" id="sedeSelector">
+                <button class="sede-btn active" data-sede="villa">
+                  <div>
+                    <strong>Sede Villa</strong>
+                    <span>Av. Alameda San Marcos, Chorrillos</span>
+                  </div>
+                  <span class="dot dot-green"></span>
+                </button>
+                <button class="sede-btn" data-sede="surco">
+                  <div>
+                    <strong>Sede Surco</strong>
+                    <span>Prol. Primavera 2390, Santiago de Surco</span>
+                  </div>
+                  <span class="dot dot-green"></span>
+                </button>
+                <button class="sede-btn" data-sede="san-isidro">
+                  <div>
+                    <strong>Sede San Isidro</strong>
+                    <span>Av. Salaverry 2255, San Isidro</span>
+                  </div>
+                  <span class="dot dot-amber"></span>
+                </button>
+                <button class="sede-btn" data-sede="san-miguel">
+                  <div>
+                    <strong>Sede San Miguel</strong>
+                    <span>Av. La Marina 2810, San Miguel</span>
+                  </div>
+                  <span class="dot dot-green"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel derecho: Detalle de sede + Calendario -->
+            <div class="card">
+              <div class="sede-detail-header">
+                <div>
+                  <h2 id="sedeName">Sede Villa</h2>
+                  <p id="sedeAddress" class="muted">Av. Alameda San Marcos, Chorrillos · Salas de estudio grupal y cubículos</p>
+                </div>
+                <span class="status-badge status-open" id="sedeStatus">Abierta · Aforo disponible (65%)</span>
+              </div>
+
+              <div class="calendar-wrapper">
+                <div class="calendar-header">
+                  <h3>Calendario de disponibilidad — Diciembre 2026</h3>
+                  <div class="calendar-legend">
+                    <span><i class="legend-dot available"></i> Disponible</span>
+                    <span><i class="legend-dot occupied"></i> Ocupada</span>
+                  </div>
+                </div>
+
+                <div class="calendar-weekdays">
+                  <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+                <p class="calendar-feedback" id="calendarFeedback">Haz clic en una fecha verde para reservar tu espacio de estudio.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-vista 2.2: Mientras viajas (Leer nueva lectura / Mis lecturas + Travesuras de la niña mala) -->
+        <div class="tab-panel" id="sec2-viajas">
+          <div class="grid-viajas">
+            <div class="card">
+              <h2>Modo lectura móvil</h2>
+              <p class="muted">Elige qué deseas leer durante tu trayecto.</p>
+              <div class="viajas-menu">
+                <button class="viajas-opt active" id="btnNuevaLectura" onclick="switchViajasMode('nueva')">
+                  <strong>Leer nueva lectura</strong>
+                  <span>Descubre títulos recomendados listos para leer offline</span>
+                </button>
+                <button class="viajas-opt" id="btnMisLecturas" onclick="switchViajasMode('mis')">
+                  <strong>Mis lecturas</strong>
+                  <span>Continúa los libros que guardaste en tu lista (<span id="savedCount">1</span>)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head-row">
+                <h2 id="viajasPanelTitle">Lecturas nuevas recomendadas</h2>
+                <span class="tag-pill">Formato lectura rápida</span>
+              </div>
+              <div class="reading-cards" id="viajasBooksContainer"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 3: CONTENIDO Y BÚSQUEDA POR IMAGEN ==================== -->
+      <section class="page-section" id="sec3" aria-labelledby="sec3-heading">
+        <div class="section-topbar">
+          <div>
+            <h1 id="sec3-heading">Contenido y Búsqueda por Imagen</h1>
+            <p class="section-subtitle">Explora material organizado por edades o identifica un libro subiendo su portada en PNG.</p>
+          </div>
+          <!-- Menú Horizontal de la Sección 3 -->
+          <div class="horizontal-tabs" role="tablist">
+            <button class="h-tab active" data-parent="sec3" data-tab="sec3-contenido" data-title="Contenido" data-desc="Catálogo segmentado para niños, adolescentes, adultos y adultos mayores. Consulta horarios o comparte desde el panel izquierdo.">
+              Contenido
+            </button>
+            <button class="h-tab" data-parent="sec3" data-tab="sec3-imagen" data-title="Búsqueda por imagen" data-desc="Sube una foto en formato PNG de la portada o página de un libro y revisa tu historial de búsquedas visuales.">
+              Búsqueda por imagen
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-vista 3.1: Contenido separado por edades -->
+        <div class="tab-panel active" id="sec3-contenido">
+          <div class="card">
+            <div class="card-head-row">
+              <div>
+                <h2>Contenido por público</h2>
+                <p class="muted">Selecciona una categoría para explorar recursos recomendados y compartirlos fácilmente.</p>
+              </div>
+            </div>
+
+            <div class="age-tabs" id="ageTabs">
+              <button class="age-btn active" data-age="ninos">Niños</button>
+              <button class="age-btn" data-age="adolescentes">Adolescentes</button>
+              <button class="age-btn" data-age="adultos">Adultos</button>
+              <button class="age-btn" data-age="mayores">Adultos mayores</button>
+            </div>
+
+            <div class="content-grid" id="ageContentGrid"></div>
+          </div>
+        </div>
+
+        <!-- Sub-vista 3.2: Búsqueda por imagen (formato PNG + Historial) -->
+        <div class="tab-panel" id="sec3-imagen">
+          <div class="grid-two-col">
+            <div class="card">
+              <h2>Subir imagen para buscar libro</h2>
+              <p class="muted">Solo se admiten archivos en formato <strong>.PNG</strong> para garantizar la nitidez del escaneo.</p>
+
+              <label for="pngUpload" class="upload-zone" id="uploadZone">
+                <input type="file" id="pngUpload" accept=".png,image/png" hidden>
+                <div class="upload-icon" aria-hidden="true">PNG</div>
+                <strong>Haz clic para agregar una foto (.png)</strong>
+                <span>Tamaño máximo recomendado: 5 MB</span>
+              </label>
+
+              <div id="uploadError" class="alert-error" hidden></div>
+
+              <div id="uploadPreviewBox" class="upload-preview" hidden>
+                <img id="previewImg" alt="Vista previa de imagen subida">
+                <div class="preview-meta">
+                  <span class="status-badge status-open">Coincidencia encontrada</span>
+                  <h4 id="previewFileName">portada.png</h4>
+                  <p id="previewMatchText">Resultado probable: <strong>Travesuras de la niña mala</strong> — Mario Vargas Llosa (Disponible en Surco y San Isidro).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Historial de búsquedas por imagen</h2>
+              <p class="muted">Tus últimas portadas escaneadas en Biblio Red.</p>
+              <div class="history-list" id="imageHistoryList">
+                <div class="history-item">
+                  <div class="mini-cover cover-red">PNG</div>
+                  <div>
+                    <strong>portada_nina_mala.png</strong>
+                    <p>Coincidencia: Travesuras de la niña mala · Hoy, 08:15</p>
+                  </div>
+                </div>
+                <div class="history-item">
+                  <div class="mini-cover cover-navy">PNG</div>
+                  <div>
+                    <strong>libro_hci_capitulo3.png</strong>
+                    <p>Coincidencia: Diseño de Interacción · Ayer, 17:40</p>
+                  </div>
+                </div>
+                <div class="history-item">
+                  <div class="mini-cover cover-teal">PNG</div>
+                  <div>
+                    <strong>caratula_calculo.png</strong>
+                    <p>Coincidencia: Cálculo de una variable (Stewart) · 04/12/2026</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 4: MI PERFIL Y COMUNIDAD ==================== -->
+      <section class="page-section" id="sec4" aria-labelledby="sec4-heading">
+        <div class="section-topbar">
+          <div>
+            <h1 id="sec4-heading">Mi Perfil y Comunidad</h1>
+            <p class="section-subtitle">Gestiona tu carnet universitario y comparte colecciones de estudio con tus amigos.</p>
+          </div>
+          <!-- Menú Horizontal de la Sección 4 -->
+          <div class="horizontal-tabs" role="tablist">
+            <button class="h-tab active" data-parent="sec4" data-tab="sec4-perfil" data-title="Mi Carnet Universitario" data-desc="Visualiza tu código de estudiante, sede frecuente y resumen de actividad en Biblio Red.">
+              Mi Carnet
+            </button>
+            <button class="h-tab" data-parent="sec4" data-tab="sec4-amigos" data-title="Compartir con amigos" data-desc="Crea y envía listas de investigación a tus compañeros de clase en un clic.">
+              Compartir con amigos
+            </button>
+          </div>
+        </div>
+
+        <div class="tab-panel active" id="sec4-perfil">
+          <div class="grid-two-col">
+            <div class="card profile-card">
+              <div class="profile-header">
+                <div class="profile-avatar">J</div>
+                <div>
+                  <h2>Juan Pérez</h2>
+                  <p class="muted">Estudiante Universitario · Código: U202614892</p>
+                </div>
+              </div>
+              <div class="stats-row">
+                <div class="stat-box">
+                  <strong>2</strong>
+                  <span>Préstamos activos</span>
+                </div>
+                <div class="stat-box">
+                  <strong>14</strong>
+                  <span>Libros leídos</span>
+                </div>
+                <div class="stat-box">
+                  <strong>Surco</strong>
+                  <span>Sede favorita</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Preferencias rápidas</h2>
+              <ul class="pref-list">
+                <li>
+                  <span>Recordatorios de devolución por correo</span>
+                  <span class="status-badge status-open">Activado</span>
+                </li>
+                <li>
+                  <span>Modo lectura offline en "Mientras viajas"</span>
+                  <span class="status-badge status-open">Activado</span>
+                </li>
+                <li>
+                  <span>Sede predeterminada para reservas</span>
+                  <strong>Surco / San Isidro</strong>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="sec4-amigos">
+          <div class="card">
+            <div class="card-head-row">
+              <div>
+                <h2>Listas compartidas con tus amigos</h2>
+                <p class="muted">Ideal para trabajos grupales e investigaciones universitarias.</p>
+              </div>
+              <button class="btn-primary" onclick="showToast('Enlace de invitación grupal copiado al portapapeles.')">Copiar enlace grupal</button>
+            </div>
+            <div class="content-grid">
+              <article class="content-card">
+                <span class="tag-pill">Grupo HCI - Ciclo 2026-2</span>
+                <h3>Bibliografía Examen Final EB1</h3>
+                <p>4 libros seleccionados · Compartido con Lucía, Diego y Camila.</p>
+                <button class="btn-secondary" onclick="showToast('Lista «Bibliografía Examen Final EB1» compartida.')">Compartir lista</button>
+              </article>
+              <article class="content-card">
+                <span class="tag-pill">Club de Lectura</span>
+                <h3>Narrativa Peruana Contemporánea</h3>
+                <p>Incluye «Travesuras de la niña mala» · 6 integrantes activos.</p>
+                <button class="btn-secondary" onclick="showToast('Lista «Narrativa Peruana» compartida.')">Compartir lista</button>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FOOTER PROFESIONAL -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>Biblio Red</h3>
+        <p>Plataforma universitaria diseñada para simplificar la búsqueda, reserva de sedes y lectura digital en un solo lugar.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Enlaces rápidos</h4>
+        <ul>
+          <li><a href="#sec1" onclick="selectSection('sec1'); return false;">Búsqueda y Préstamos</a></li>
+          <li><a href="#sec2" onclick="selectSection('sec2'); return false;">Sedes y Mientras Viajas</a></li>
+          <li><a href="#sec3" onclick="selectSection('sec3'); return false;">Contenido y Búsqueda por Imagen</a></li>
+          <li><a href="#sec4" onclick="selectSection('sec4'); return false;">Mi Perfil y Comunidad</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Nuestras sedes</h4>
+        <ul>
+          <li>Sede Villa — Chorrillos</li>
+          <li>Sede Surco — Primavera</li>
+          <li>Sede San Isidro — Salaverry</li>
+          <li>Sede San Miguel — La Marina</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto y Soporte</h4>
+        <ul>
+          <li>Correo: soporte@bibliored.edu.pe</li>
+          <li>Central telefónica: (01) 313-3333</li>
+          <li>Atención: Lun - Sáb, 08:00 a 20:00</li>
+          <li>Lima, Perú</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Biblio Red · Prototipo Funcional Fase 2 (EB1) — Diseñado con enfoque HCI &amp; UX.</p>
+    </div>
+  </footer>
+
+  <!-- NOTIFICACIÓN TOAST ACCESIBLE -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ==================== DATOS DEL PROTOTIPO ====================
+    const catalogBooks = [
+      { title: "Travesuras de la niña mala", author: "Mario Vargas Llosa", category: "Literatura", sede: "Surco / Digital", rating: "4.8" },
+      { title: "Interacción Humano-Computador: Fundamentos", author: "Alan Dix", category: "HCI y Usabilidad", sede: "San Isidro", rating: "4.7" },
+      { title: "Arquitectura de Información para la Web", author: "Louis Rosenfeld", category: "UX Design", sede: "San Miguel", rating: "4.6" },
+      { title: "Estadística Aplicada a la Investigación", author: "Roberto Hernández", category: "Investigación", sede: "Villa", rating: "4.5" },
+      { title: "No me hagas pensar", author: "Steve Krug", category: "HCI y Usabilidad", sede: "Surco", rating: "4.9" }
+    ];
+
+    const sedesData = {
+      "villa": {
+        name: "Sede Villa",
+        address: "Av. Alameda San Marcos, Chorrillos · Salas de estudio grupal y cubículos",
+        status: "Abierta · Aforo disponible (65%)",
+        statusClass: "status-open",
+        occupiedDays: [2, 5, 9, 14, 18, 25]
+      },
+      "surco": {
+        name: "Sede Surco",
+        address: "Prol. Primavera 2390, Santiago de Surco · Biblioteca Central y Hemeroteca",
+        status: "Abierta · Aforo disponible (50%)",
+        statusClass: "status-open",
+        occupiedDays: [1, 4, 7, 11, 16, 21, 25]
+      },
+      "san-isidro": {
+        name: "Sede San Isidro",
+        address: "Av. Salaverry 2255, San Isidro · Salas silenciosas y zona de investigación",
+        status: "Abierta · Alta demanda (88%)",
+        statusClass: "status-warn",
+        occupiedDays: [3, 6, 7, 8, 10, 12, 15, 19, 22, 25]
+      },
+      "san-miguel": {
+        name: "Sede San Miguel",
+        address: "Av. La Marina 2810, San Miguel · Laboratorios multimedia y salas grupales",
+        status: "Abierta · Aforo disponible (72%)",
+        statusClass: "status-open",
+        occupiedDays: [4, 13, 17, 20, 25]
+      }
+    };
+
+    const viajasNewBooks = [
+      {
+        id: "travesuras",
+        title: "Travesuras de la niña mala",
+        author: "Mario Vargas Llosa",
+        rating: "4.8",
+        stars: "★★★★★",
+        coverClass: "cover-red",
+        coverCode: "MVLL",
+        synopsis: "Una historia apasionante que recorre Lima, París, Londres y Tokio siguiendo un amor obsesivo e inolvidable."
+      },
+      {
+        id: "habitos",
+        title: "Hábitos Atómicos",
+        author: "James Clear",
+        rating: "4.9",
+        stars: "★★★★★",
+        coverClass: "cover-navy",
+        coverCode: "HA",
+        synopsis: "Guía práctica para construir rutinas de estudio efectivas con pequeños cambios diarios."
+      },
+      {
+        id: "principito",
+        title: "El Principito",
+        author: "Antoine de Saint-Exupéry",
+        rating: "4.7",
+        stars: "★★★★★",
+        coverClass: "cover-amber",
+        coverCode: "EP",
+        synopsis: "Lectura breve e ideal para viajes cortos sobre la amistad, la curiosidad y lo esencial."
+      }
+    ];
+
+    let savedReadings = [viajasNewBooks[0]];
+
+    const ageContentData = {
+      ninos: [
+        { tag: "Niños · 6 a 11 años", title: "Cuentos de la Selva Peruana", desc: "Relatos ilustrados interactivos para fomentar la lectura temprana." },
+        { tag: "Niños · Ciencia", title: "Mi Primer Atlas del Espacio", desc: "Guía visual de planetas y estrellas con actividades descargables." },
+        { tag: "Niños · Clásicos", title: "El Principito (Edición Ilustrada)", desc: "Versión adaptada con audio narrado disponible en sala y digital." }
+      ],
+      adolescentes: [
+        { tag: "Adolescentes · Ficción", title: "Crónicas de la Ciudad Gris", desc: "Novela juvenil de misterio ambientada en Lima contemporánea." },
+        { tag: "Adolescentes · Estudio", title: "Guía Práctica de Programación Web", desc: "Introducción a HTML, CSS y pensamiento lógico para jóvenes." },
+        { tag: "Adolescentes · Literatura", title: "Los Cachorros", desc: "Obra clásica de Mario Vargas Llosa con guía de comprensión lectora." }
+      ],
+      adultos: [
+        { tag: "Adultos · Universitario", title: "Interacción Humano-Computador (HCI)", desc: "Manual esencial de usabilidad, prototipado y evaluación heurística." },
+        { tag: "Adultos · Novela", title: "Travesuras de la niña mala", desc: "Novela de Mario Vargas Llosa disponible en físico y formato digital." },
+        { tag: "Adultos · Investigación", title: "Metodología de la Investigación", desc: "Referencia clave para tesis y proyectos universitarios." }
+      ],
+      mayores: [
+        { tag: "Adultos mayores · Letra grande", title: "Tradiciones Peruanas (Selección)", desc: "Edición de lectura cómoda con tipografía ampliada de Ricardo Palma." },
+        { tag: "Adultos mayores · Bienestar", title: "Memoria Activa y Lectura Diaria", desc: "Ejercicios de estimulación cognitiva y crónicas históricas." },
+        { tag: "Adultos mayores · Audiolibro", title: "Historia del Perú Republicano", desc: "Formato audiolibro de alta claridad para escuchar sin fatiga visual." }
+      ]
+    };
+
+    // ==================== NAVEGACIÓN PRINCIPAL Y HAMBURGUESA ====================
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const mainNav = document.getElementById("mainNav");
+
+    hamburgerBtn.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      hamburgerBtn.classList.toggle("open", isOpen);
+      hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    function closeMobileMenu() {
+      mainNav.classList.remove("open");
+      hamburgerBtn.classList.remove("open");
+      hamburgerBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function selectSection(sectionId) {
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById(sectionId);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-link, .v-nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.section === sectionId);
+      });
+
+      const activeTab = target.querySelector(".h-tab.active");
+      if (activeTab) {
+        updateContextBox(activeTab.dataset.title, activeTab.dataset.desc);
+      }
+
+      closeMobileMenu();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-link, .v-nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => selectSection(btn.dataset.section));
+    });
+
+    // ==================== MENÚ HORIZONTAL POR SECCIÓN ====================
+    function updateContextBox(title, desc) {
+      document.getElementById("contextTitle").textContent = title;
+      document.getElementById("contextDesc").textContent = desc;
+    }
+
+    document.querySelectorAll(".h-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        const parentSec = document.getElementById(tab.dataset.parent);
+        parentSec.querySelectorAll(".h-tab").forEach(t => t.classList.remove("active"));
+        parentSec.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab).classList.add("active");
+        updateContextBox(tab.dataset.title, tab.dataset.desc);
+      });
+    });
+
+    // ==================== SECCIÓN 1: BÚSQUEDA Y PRÉSTAMOS ====================
+    function renderSearchResults(query = "") {
+      const list = document.getElementById("searchResultsList");
+      const heading = document.getElementById("resultsHeading");
+      const q = query.trim().toLowerCase();
+
+      const filtered = q
+        ? catalogBooks.filter(b =>
+            b.title.toLowerCase().includes(q) ||
+            b.author.toLowerCase().includes(q) ||
+            b.category.toLowerCase().includes(q)
+          )
+        : catalogBooks.slice(0, 3);
+
+      heading.textContent = q ? `Resultados para "${query}" (${filtered.length})` : "Resultados destacados";
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<p class="muted">No se encontraron libros con "${query}". Prueba con otra palabra clave.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(b => `
+        <div class="result-item">
+          <div>
+            <strong>${b.title}</strong>
+            <p>${b.author} · ${b.category} · <span>${b.sede}</span></p>
+          </div>
+          <button class="btn-secondary" onclick="showToast('Reserva iniciada para «${b.title}».')">Reservar</button>
+        </div>
+      `).join("");
+    }
+
+    function applySearch(term) {
+      document.getElementById("keywordInput").value = term;
+      renderSearchResults(term);
+    }
+
+    document.getElementById("keywordSearchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("keywordInput");
+      const val = input.value.trim();
+      renderSearchResults(val);
+
+      if (val) {
+        const chipContainer = document.getElementById("recentSearches");
+        const exists = Array.from(chipContainer.children).some(c => c.textContent.toLowerCase() === val.toLowerCase());
+        if (!exists) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip";
+          btn.textContent = val;
+          btn.onclick = () => applySearch(val);
+          chipContainer.prepend(btn);
+        }
+      }
+    });
+
+    function renewLoan(cellId, btn) {
+      document.getElementById(cellId).textContent = "23/12/2026";
+      btn.textContent = "Renovado";
+      btn.disabled = true;
+      showToast("Préstamo renovado exitosamente por 7 días adicionales.");
+    }
+
+    // ==================== SECCIÓN 2: SEDES Y CALENDARIO ====================
+    let currentSedeKey = "villa";
+
+    function renderSede(sedeKey) {
+      currentSedeKey = sedeKey;
+      const data = sedesData[sedeKey];
+
+      document.getElementById("sedeName").textContent = data.name;
+      document.getElementById("sedeAddress").textContent = data.address;
+      const statusEl = document.getElementById("sedeStatus");
+      statusEl.textContent = data.status;
+      statusEl.className = `status-badge ${data.statusClass}`;
+
+      const grid = document.getElementById("calendarGrid");
+      grid.innerHTML = "";
+      // Diciembre 2026 inicia en Martes (1 espacio vacío al inicio)
+      grid.innerHTML += `<span class="cal-empty"></span>`;
+
+      for (let day = 1; day <= 31; day++) {
+        const isOccupied = data.occupiedDays.includes(day);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cal-day ${isOccupied ? "occupied" : "available"}`;
+        btn.textContent = day;
+        btn.title = isOccupied ? "Fecha ocupada" : "Fecha disponible para reserva";
+
+        btn.addEventListener("click", () => {
+          const feedback = document.getElementById("calendarFeedback");
+          if (isOccupied) {
+            feedback.textContent = `El ${day} de diciembre está ocupado en ${data.name}. Elige una fecha en verde.`;
+            feedback.className = "calendar-feedback error-text";
+          } else {
+            grid.querySelectorAll(".cal-day.selected").forEach(d => d.classList.remove("selected"));
+            btn.classList.add("selected");
+            feedback.textContent = `Espacio reservado en ${data.name} para el ${day} de diciembre de 2026.`;
+            feedback.className = "calendar-feedback success-text";
+            showToast(`Reserva confirmada: ${data.name} (${day}/12/2026).`);
+          }
+        });
+        grid.appendChild(btn);
+      }
+      document.getElementById("calendarFeedback").textContent = `Haz clic en una fecha verde para reservar en ${data.name}.`;
+      document.getElementById("calendarFeedback").className = "calendar-feedback";
+    }
+
+    document.querySelectorAll(".sede-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sede-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderSede(btn.dataset.sede);
+      });
+    });
+
+    // ==================== SECCIÓN 2: MIENTRAS VIAJAS ====================
+    let viajasMode = "nueva";
+
+    function switchViajasMode(mode) {
+      viajasMode = mode;
+      document.getElementById("btnNuevaLectura").classList.toggle("active", mode === "nueva");
+      document.getElementById("btnMisLecturas").classList.toggle("active", mode === "mis");
+      document.getElementById("viajasPanelTitle").textContent =
+        mode === "nueva" ? "Lecturas nuevas recomendadas" : "Mis lecturas guardadas";
+      renderViajasBooks();
+    }
+
+    function addToMyReadings(bookId) {
+      const book = viajasNewBooks.find(b => b.id === bookId);
+      if (book && !savedReadings.some(b => b.id === bookId)) {
+        savedReadings.push(book);
+        document.getElementById("savedCount").textContent = savedReadings.length;
+        showToast(`«${book.title}» se agregó a Mis lecturas.`);
+      } else {
+        showToast("Este libro ya está en Mis lecturas.");
+      }
+    }
+
+    function renderViajasBooks() {
+      const container = document.getElementById("viajasBooksContainer");
+      const list = viajasMode === "nueva" ? viajasNewBooks : savedReadings;
+
+      container.innerHTML = list.map(book => `
+        <article class="reading-card">
+          <div class="book-cover-lg ${book.coverClass}">
+            <span class="cover-spine"></span>
+            <span class="cover-initials">${book.coverCode}</span>
+            <small>Biblio Red</small>
+          </div>
+          <div class="reading-info">
+            <div class="rating-row">
+              <span class="stars" aria-label="Calificación ${book.rating} de 5">${book.stars}</span>
+              <strong>${book.rating} / 5.0</strong>
+            </div>
+            <h3>${book.title}</h3>
+            <p class="author-name">Autor: <strong>${book.author}</strong></p>
+            <p class="muted">${book.synopsis}</p>
+            <div class="card-actions">
+              <button class="btn-primary" onclick="showToast('Abriendo lector móvil: «${book.title}».')">Leer ahora</button>
+              ${viajasMode === "nueva"
+                ? `<button class="btn-secondary" onclick="addToMyReadings('${book.id}')">Guardar en Mis lecturas</button>`
+                : `<button class="btn-ghost" onclick="showToast('Enlace de «${book.title}» copiado para compartir.')">Compartir</button>`
+              }
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // ==================== SECCIÓN 3: CONTENIDO POR EDADES ====================
+    function renderAgeContent(ageKey) {
+      const grid = document.getElementById("ageContentGrid");
+      const items = ageContentData[ageKey] || [];
+      grid.innerHTML = items.map(item => `
+        <article class="content-card">
+          <span class="tag-pill">${item.tag}</span>
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <div class="card-actions">
+            <button class="btn-secondary" onclick="showToast('Abriendo recurso: «${item.title}».')">Ver detalle</button>
+            <button class="btn-ghost" onclick="showToast('Recurso «${item.title}» listo para compartir con amigos.')">Compartir</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".age-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".age-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderAgeContent(btn.dataset.age);
+      });
+    });
+
+    // ==================== SECCIÓN 3: BÚSQUEDA POR IMAGEN (.PNG) ====================
+    document.getElementById("pngUpload").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      const errorBox = document.getElementById("uploadError");
+      const previewBox = document.getElementById("uploadPreviewBox");
+
+      if (!file) return;
+
+      const isPng = file.type === "image/png" || file.name.toLowerCase().endsWith(".png");
+      if (!isPng) {
+        errorBox.textContent = "Formato no válido. Por favor, sube únicamente una imagen en formato .PNG.";
+        errorBox.hidden = false;
+        previewBox.hidden = true;
+        return;
+      }
+
+      errorBox.hidden = true;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById("previewImg").src = ev.target.result;
+        document.getElementById("previewFileName").textContent = file.name;
+        previewBox.hidden = false;
+
+        const historyList = document.getElementById("imageHistoryList");
+        const newItem = document.createElement("div");
+        newItem.className = "history-item";
+        newItem.innerHTML = `
+          <div class="mini-cover cover-amber">PNG</div>
+          <div>
+            <strong>${file.name}</strong>
+            <p>Coincidencia: Travesuras de la niña mala · Recién subida</p>
+          </div>
+        `;
+        historyList.prepend(newItem);
+        showToast("Imagen PNG procesada y añadida al historial.");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // ==================== UTILIDADES (COMPARTIR Y TOAST) ====================
+    function shareCurrentView() {
+      const title = document.getElementById("contextTitle").textContent;
+      showToast(`Enlace de «${title}» copiado para compartir con tus amigos.`);
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    // ==================== INICIALIZACIÓN ====================
+    renderSearchResults();
+    renderSede("villa");
+    renderViajasBooks();
+    renderAgeContent("ninos");
+  </script>
+</body>
+</html>
